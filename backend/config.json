@@ -1,0 +1,10 @@
+{
+    "db": {
+        "host": "localhost",
+        "port": 5432,
+        "database": "postgres",
+        "user": "postgres",
+        "password": "AppData2025#"
+    },
+    "redis_url": "redis://localhost:6379/0"
+}
