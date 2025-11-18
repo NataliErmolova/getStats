@@ -3,8 +3,11 @@
 ## Prerequisites
 
 **_Node.js (v14 or higher)_**
+
 **_Python 3.8 or higher_**
+
 **_PostgreSQL 12 or higher_**
+
 **_Redis 6.0 or higher_**
 
 ## Database Setup
