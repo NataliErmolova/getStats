@@ -33,7 +33,6 @@ CREATE TABLE IF NOT EXISTS public.stats
     CONSTRAINT stats_pkey PRIMARY KEY (id)
 );
 
-ALTER TABLE IF EXISTS public.stats OWNER to postgres;
 ```  
 
 **3.** Create the get_stats Function
@@ -51,8 +50,6 @@ BEGIN
     FROM stats s;
 END;
 $BODY$;
-
-ALTER FUNCTION public.get_stats() OWNER TO postgres;
 ```
 ## Redis Setup with docker
 **1.** Pull Redis image
