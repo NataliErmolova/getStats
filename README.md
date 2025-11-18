@@ -1,13 +1,4 @@
-# Stats
-
-## Architecture
-The application implements a stale-while-revalidate caching strategy:
-
-**Primary cache TTL:** 30 seconds
-
-**Stale cache TTL:** 1 hour
-
-**Redis configured with 256MB memory limit and LRU eviction policy**
+# getStats
 
 ## Prerequisites
 
@@ -17,7 +8,16 @@ The application implements a stale-while-revalidate caching strategy:
 **_Redis 6.0 or higher_**
 
 ## Database Setup
-**1.** Create the Stats Table
+**1.** Create the Sequence for **id** Generation
+```
+CREATE SEQUENCE IF NOT EXISTS public.stats_id_seq
+    INCREMENT 1
+    START 1
+    MINVALUE 1
+    MAXVALUE 2147483647
+    CACHE 1;
+```
+**2.** Create the Stats Table
 
 ```
 CREATE TABLE IF NOT EXISTS public.stats
@@ -33,7 +33,7 @@ CREATE TABLE IF NOT EXISTS public.stats
 ALTER TABLE IF EXISTS public.stats OWNER to postgres;
 ```  
 
-**2.** Create the get_stats Function
+**3.** Create the get_stats Function
 ```
 CREATE OR REPLACE FUNCTION public.get_stats()
     RETURNS TABLE(id integer, name character varying, height double precision, weight double precision, age integer) 
