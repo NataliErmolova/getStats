@@ -43,14 +43,51 @@ CREATE OR REPLACE FUNCTION public.get_stats()
     COST 100
     VOLATILE PARALLEL UNSAFE
     ROWS 1000
+	AS $$
 
 BEGIN
     RETURN QUERY
     SELECT s.id, s.name, s.height, s.weight, s.age
     FROM stats s;
 END;
+$$s
 
 ```
+**4.** Create the update_stats function
+```
+CREATE OR REPLACE FUNCTION public.update_stat(
+	p_id integer,
+	p_name character varying,
+	p_height double precision,
+	p_weight double precision,
+	p_age integer,
+	p_version integer)
+    RETURNS TABLE(id integer, name character varying, height double precision, weight double precision, age integer, version integer) 
+    LANGUAGE 'plpgsql'
+    COST 100
+    VOLATILE PARALLEL UNSAFE
+    ROWS 1000
+
+AS $$
+BEGIN
+    UPDATE public.stats
+    SET
+        name = p_name,
+        height = p_height,
+        weight = p_weight,
+        age = p_age,
+        version = version + 1 
+    WHERE id = p_id
+      AND version = p_version
+    RETURNING stats.id, stats.name, stats.height, stats.weight, stats.age, stats.version
+    INTO STRICT id, name, height, weight, age, version;
+
+    RETURN NEXT;
+
+END;
+$$;
+```
+
 ## Redis Setup with docker
 **1.** Pull Redis image
 ```
